@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Per te 💙</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffc0cb,#ff69b4);
+text-align:center;
+}
+
+/* pagine */
+
+.page{
+display:none;
+padding-top:80px;
+}
+
+.active{
+display:block;
+}
+
+/* bottone continua */
+
+.next{
+margin-top:40px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:12px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+}
+
+/* lucchetto */
+
+.lock{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+input{
+width:60px;
+height:60px;
+font-size:30px;
+text-align:center;
+border-radius:10px;
+border:none;
+}
+
+/* cruciverba */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(10,40px);
+gap:5px;
+justify-content:center;
+margin-top:30px;
+}
+
+.cell{
+width:40px;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:white;
+font-weight:bold;
+cursor:pointer;
+border-radius:6px;
+}
+
+.selected{
+background:#3da5ff;
+color:white;
+}
+
+.found{
+background:#00c853;
+color:white;
+}
+
+/* timer */
+
+.timer{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:60px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:18px;
+color:#ff4da6;
+min-width:100px;
+}
+
+.box span{
+font-size:40px;
+font-weight:bold;
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LUCCCHETTO -->
+
+<div class="page active" id="page1">
+
+<h1>Inserisci la nostra data 💙</h1>
+
+<div class="lock">
+<input id="n1" maxlength="1">
+<input id="n2" maxlength="1">
+<input id="n3" maxlength="1">
+<input id="n4" maxlength="1">
+</div>
+
+<button class="next" onclick="checkCode()">Apri il lucchetto</button>
+
+<p id="status"></p>
+
+</div>
+
+<!-- CRUCIVERBA -->
+
+<div class="page" id="page2">
+
+<h1>Trova le parole 💙</h1>
+<p>TIAMO – SIGNORAH – RICCHIONE</p>
+
+<div class="grid" id="grid"></div>
+
+<button class="next" onclick="showPage(3)">Ti amo 💙</button>
+
+</div>
+
+<!-- TIMER -->
+
+<div class="page" id="page3">
+
+<h1>Ti Amo 💙</h1>
+<h2>Da quanto stiamo insieme 💙</h2>
+
+<div class="timer">
+
+<div class="box">
+<span id="days">0</span>
+<p>Giorni</p>
+</div>
+
+<div class="box">
+<span id="hours">0</span>
+<p>Ore</p>
+</div>
+
+<div class="box">
+<span id="minutes">0</span>
+<p>Minuti</p>
+</div>
+
+<div class="box">
+<span id="seconds">0</span>
+<p>Secondi</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* CAMBIO PAGINA */
+
+function showPage(n){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+n).classList.add("active");
+
+}
+
+/* LUCCCHETTO */
+
+const correctCode=["0","6","2","5"];
+
+function checkCode(){
+
+const code=[
+n1.value,
+n2.value,
+n3.value,
+n4.value
+];
+
+if(code.join("")===correctCode.join("")){
+
+document.getElementById("status").innerText="Lucchetto aperto 💙";
+
+setTimeout(()=>{
+showPage(2);
+},800);
+
+}else{
+
+document.getElementById("status").innerText="Combinazione sbagliata";
+
+}
+
+}
+
+/* CRUCIVERBA */
+
+const grid=[
+"T","I","A","M","O","P","L","Q","R","T",
+"A","B","C","D","E","F","G","H","I","J",
+"S","I","G","N","O","R","A","H","K","L",
+"M","N","O","P","Q","R","S","T","U","V",
+"R","I","C","C","H","I","O","N","E","W",
+"A","B","C","D","E","F","G","H","I","J",
+"K","L","M","N","O","P","Q","R","S","T",
+"U","V","W","X","Y","Z","A","B","C","D",
+"E","F","G","H","I","J","K","L","M","N",
+"O","P","Q","R","S","T","U","V","W","X"
+];
+
+const words=["TIAMO","SIGNORAH","RICCHIONE"];
+
+let selected=[];
+
+const gridContainer=document.getElementById("grid");
+
+grid.forEach(letter=>{
+
+const cell=document.createElement("div");
+
+cell.classList.add("cell");
+cell.textContent=letter;
+
+cell.onclick=()=>{
+
+cell.classList.toggle("selected");
+selected.push(letter);
+checkWord();
+
+};
+
+gridContainer.appendChild(cell);
+
+});
+
+function checkWord(){
+
+const word=selected.join("");
+
+if(words.includes(word)){
+
+document.querySelectorAll(".selected").forEach(c=>{
+
+c.classList.remove("selected");
+c.classList.add("found");
+
+});
+
+selected=[];
+
+}
+
+}
+
+/* TIMER */
+
+const startDate=new Date("2025-06-06T00:00:00");
+
+function updateTimer(){
+
+const now=new Date();
+const diff=now-startDate;
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor(diff/(1000*60*60)%24);
+const minutes=Math.floor(diff/(1000*60)%60);
+const seconds=Math.floor(diff/1000%60);
+
+daysEl.textContent=days;
+hoursEl.textContent=hours;
+minutesEl.textContent=minutes;
+secondsEl.textContent=seconds;
+
+}
+
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+</script>
+
+</body>
+</html>
